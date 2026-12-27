@@ -840,26 +840,17 @@
       transform: translate(-50%, 0);
     }
 
-    .project-gallery {
-      position: relative;
-      height: 190px;
-      background: #0c1428;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-    }
-
-
-    /* Project screenshot gallery */
+    /* Project screenshot gallery: consistent frame, full screenshot visible */
     .project-gallery {
       position: relative;
       width: 100%;
       height: 240px;
-      background: #ffffff;
+      padding: 12px;
+      background: #0a1222;
       overflow: hidden;
       border-bottom: 1px solid var(--line);
     }
 
-    /* Horizontal image slider */
     .gallery-track {
       display: flex;
       width: 100%;
@@ -869,32 +860,32 @@
       scroll-snap-type: x mandatory;
       scrollbar-width: none;
       overscroll-behavior-x: contain;
-      background: #ffffff;
+      border-radius: 12px;
+      background: #101a2e;
     }
 
     .gallery-track::-webkit-scrollbar {
       display: none;
     }
 
-    /* Every screenshot occupies exactly one gallery width */
     .gallery-slide {
       position: relative;
       flex: 0 0 100%;
       min-width: 0;
       height: 100%;
+      display: grid;
+      place-items: center;
       overflow: hidden;
       scroll-snap-align: start;
       scroll-snap-stop: always;
-      background: #ffffff;
+      background: #101a2e;
     }
-
-    /* Show the complete screenshot without cropping */
 
     .gallery-slide img {
       display: block;
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       object-position: center;
       margin: 0;
       padding: 0;
@@ -903,8 +894,6 @@
       -webkit-user-drag: none;
     }
 
-
-    /* Previous and next controls */
     .gallery-controls {
       position: absolute;
       inset: auto 10px 10px;
@@ -976,6 +965,23 @@
       font-size: 17px;
     }
 
+    .elastic-icon svg {
+      width: 25px;
+      height: 25px;
+      display: block;
+    }
+
+    .about-card .about-lead {
+      color: #e2edff;
+      font-size: 15px;
+      font-weight: 650;
+      line-height: 1.75;
+    }
+
+    .about-card .focus-item strong {
+      color: #f3f6ff;
+    }
+
     .cert-card h3 {
       font-size: 14px;
       line-height: 1.4;
@@ -1005,6 +1011,7 @@
 
       .project-gallery {
         height: 210px;
+        padding: 8px;
       }
     }
 
@@ -1174,10 +1181,218 @@
         transform: none;
       }
     }
+
+    /* =========================================
+   PREMIUM PORTFOLIO VISUAL ENHANCEMENTS
+   ========================================= */
+
+    /* 1. Subtle animated grid background */
+    body {
+      background-image:
+        radial-gradient(ellipse at 12% 0%, rgba(70, 105, 210, .19), transparent 34rem),
+        radial-gradient(ellipse at 100% 35%, rgba(43, 183, 208, .10), transparent 30rem),
+        linear-gradient(rgba(121, 169, 255, .025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(121, 169, 255, .025) 1px, transparent 1px);
+      background-size:
+        auto,
+        auto,
+        42px 42px,
+        42px 42px;
+      background-color: var(--bg);
+      background-attachment: fixed;
+    }
+
+    /* Soft ambient glow */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(65, 120, 255, .07), transparent 25%),
+        radial-gradient(circle at 80% 65%, rgba(40, 210, 230, .055), transparent 25%);
+      animation: ambientGlow 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes ambientGlow {
+      from {
+        transform: translate3d(-1%, -1%, 0);
+      }
+
+      to {
+        transform: translate3d(1%, 1%, 0);
+      }
+    }
+
+    /* 2. Premium interactive cards */
+    .panel {
+      transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+    }
+
+    .panel:hover {
+      transform: translateY(-5px);
+      border-color: rgba(103, 232, 249, .32);
+      box-shadow:
+        0 18px 48px rgba(0, 0, 0, .20),
+        0 0 24px rgba(103, 232, 249, .045);
+    }
+
+    /* Project cards get a slightly stronger hover effect */
+    .project {
+      transition:
+        transform .3s ease,
+        border-color .3s ease,
+        box-shadow .3s ease;
+    }
+
+    .project:hover {
+      transform: translateY(-7px);
+      border-color: rgba(103, 232, 249, .4);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, .28);
+    }
+
+    .project-gallery img {
+      transition: transform .45s ease;
+    }
+
+    .project:hover .project-gallery img {
+      transform: scale(1.025);
+    }
+
+    /* Skills chips */
+    .chip {
+      transition:
+        color .2s ease,
+        background .2s ease,
+        border-color .2s ease,
+        transform .2s ease;
+    }
+
+    .chip:hover {
+      color: var(--cyan);
+      border-color: rgba(103, 232, 249, .4);
+      background: rgba(103, 232, 249, .09);
+      transform: translateY(-2px);
+    }
+
+    /* Certification links */
+    .cert-card .small-link {
+      transition:
+        color .2s ease,
+        border-color .2s ease,
+        background .2s ease;
+    }
+
+    .cert-card .small-link:hover {
+      color: var(--cyan);
+      border-color: var(--cyan);
+      background: rgba(103, 232, 249, .07);
+    }
+
+    /* 3. Scroll progress indicator */
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      z-index: 100;
+      background: rgba(255, 255, 255, .04);
+    }
+
+    .scroll-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      box-shadow: 0 0 12px rgba(103, 232, 249, .45);
+      transition: width .08s linear;
+    }
+
+    /* 4. Active navigation indicator */
+    .navlinks a:not(.nav-cta) {
+      position: relative;
+      transition: color .2s ease;
+    }
+
+    .navlinks a:not(.nav-cta)::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -5px;
+      height: 2px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, var(--blue), var(--cyan));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .25s ease;
+    }
+
+    .navlinks a:not(.nav-cta):hover,
+    .navlinks a:not(.nav-cta).active {
+      color: var(--cyan);
+    }
+
+    .navlinks a:not(.nav-cta).active::after {
+      transform: scaleX(1);
+    }
+
+    /* Slightly refine the main navigation */
+    .topbar {
+      transition: background .25s ease, box-shadow .25s ease;
+    }
+
+    .topbar.scrolled {
+      background: rgba(8, 13, 26, .94);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, .18);
+    }
+
+    /* Mobile navigation active state */
+    @media (max-width: 620px) {
+      .navlinks a:not(.nav-cta)::after {
+        bottom: 5px;
+        right: auto;
+        width: 35px;
+      }
+
+      .panel:hover,
+      .project:hover {
+        transform: translateY(-2px);
+      }
+    }
+
+    /* Accessibility: respect reduced-motion preferences */
+    @media (prefers-reduced-motion: reduce) {
+      body::before {
+        animation: none !important;
+      }
+
+      .panel,
+      .project,
+      .chip,
+      .project-gallery img,
+      .navlinks a {
+        transition: none !important;
+      }
+
+      .panel:hover,
+      .project:hover,
+      .chip:hover {
+        transform: none !important;
+      }
+    }
   </style>
 </head>
 
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
   <header class="topbar">
     <div class="wrap nav">
       <a class="brand" href="#home" aria-label="Rohan Nashikkar home">
@@ -1186,7 +1401,8 @@
       <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
       <nav class="navlinks" id="navLinks" aria-label="Main navigation">
         <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a
-          href="#projects">Projects</a><a href="#education">Education</a><a class="nav-cta" href="#contact">Contact me
+          href="#projects">Projects</a><a href="#education">Education</a><a href="#certificates">Certifications</a><a
+          class="nav-cta" href="#contact">Contact me
           ↗</a>
       </nav>
     </div>
@@ -1198,14 +1414,14 @@
         <div class="eyebrow"><span class="pulse"></span> Software Engineer · Backend Development</div>
         <h1>Hi, I'm <span class="gradient-text">Rohan.</span></h1>
         <div class="hero-role">I build reliable backend systems, APIs & microservices.</div>
-        <p class="hero-copy">Software Engineer with 2+ years of experience building backend services using Java and
-          Spring Boot. I work on REST APIs, SQL databases, production troubleshooting, and cloud-connected order
-          management platforms.</p>
+        <p class="hero-copy">I turn complex business workflows into dependable backend services — from API design
+          and data integrations to production debugging and cloud-connected systems. My day-to-day stack is Java,
+          Spring Boot, SQL, and GCP.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#projects">Explore my work <span aria-hidden="true">↘</span></a>
           <a class="btn btn-secondary" href="#contact">Let's connect <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-secondary" href="assets/Rohan_Nashikkar_Resume.pdf" target="_blank" rel="noopener"
-            id="resumeBtn">View resume ↗</a>
+          <a class="btn btn-secondary" href="assets/Rohan Resume.pdf" target="_blank" rel="noopener" id="resumeBtn">View
+            resume ↗</a>
         </div>
         <div class="hero-links">
           <a href="http://www.linkedin.com/in/rohan-nashikkar-314766217" target="_blank" rel="noopener">↗ LinkedIn</a>
@@ -1230,7 +1446,7 @@
           <div>}</div>
         </div>
         <div class="stats">
-          <div class="stat"><strong>2+</strong><span>Years' experience</span></div>
+          <div class="stat"><strong>2.5+</strong><span>Years' experience</span></div>
           <div class="stat"><strong>ELK</strong><span>Elasticsearch / Kibana · X4V</span></div>
           <div class="stat"><strong>GCP</strong><span>Cloud exposure</span></div>
         </div>
@@ -1246,23 +1462,24 @@
             <div class="section-kicker">A quick introduction</div>
             <h2>About me</h2>
           </div>
-          <p class="section-intro">Focused on building dependable software, solving production problems, and
-            continuously improving code quality.</p>
+          <p class="section-intro">A little about how I approach engineering: understand the problem, trace the data,
+            build a practical solution, and make it reliable in production.</p>
         </div>
         <div class="about-grid">
           <article class="panel about-card reveal">
-            <p>Software Engineer with 2+ years of experience building backend services using Java and Spring Boot. I
-              work on REST APIs, SQL databases, production troubleshooting, and cloud-connected order management
-              platforms.</p>
-            <p>I enjoy understanding how systems work end to end, finding the cause of complex issues, and delivering
-              practical improvements that make applications more reliable and maintainable.</p>
+            <p class="about-lead">I enjoy working where application logic meets real-world operational challenges.
+              In my current role, that means helping enterprise order platforms move accurate information across
+              services, vendors, and regions.</p>
+            <p>My approach is practical: understand the business flow, follow the data end to end, identify the
+              failure point, and deliver a maintainable fix. I also enjoy building side projects that let me explore
+              backend design, concurrency, and AI integrations.</p>
             <div class="focus-list">
-              <div class="focus-item"><span class="check">✓</span><span>Backend development with Java, Spring Boot, and
-                  microservices</span></div>
-              <div class="focus-item"><span class="check">✓</span><span>API performance, data consistency, and
-                  production troubleshooting</span></div>
-              <div class="focus-item"><span class="check">✓</span><span>Testing, collaboration, and continuous
-                  learning</span></div>
+              <div class="focus-item"><span class="check">01</span><span><strong>Build:</strong> Design and enhance
+                  Java/Spring Boot APIs and service integrations.</span></div>
+              <div class="focus-item"><span class="check">02</span><span><strong>Improve:</strong> Investigate
+                  production issues, data inconsistencies, and performance bottlenecks.</span></div>
+              <div class="focus-item"><span class="check">03</span><span><strong>Explore:</strong> Apply what I learn
+                  through projects involving concurrency, cloud services, and AI tooling.</span></div>
             </div>
           </article>
           <aside class="panel quick-facts reveal">
@@ -1339,28 +1556,23 @@
               <p>Ingram Micro Platform Technology India Pvt. Ltd.<br />Mumbai, India</p>
             </div>
             <div class="job-content">
-              <h4>X4C / X4A · Order Status & Tracking</h4>
+              <h4>Xvantage · Associates, Customers & Vendors (X4C / X4A / X4V)</h4>
               <ul>
-                <li>Resolved B2B defects and delivered enhancements, including REST API (CRUD) development and new API
-                  fields.</li>
-                <li>Resolved vendor issues across major vendors, including Lenovo, Apple, and Cisco, and enhanced Lenovo
-                  tracking details.</li>
-                <li>Delivered reporting enhancements, UAT fixes, translation fixes, and a unified query for Open Order,
+                <li>Developed and enhanced Java/Spring Boot REST APIs, including CRUD operations and response fields,
+                  supporting B2B order-status, shipment-tracking, and order-management workflows.</li>
+                <li>Investigated production defects and vendor-integration issues, improving order and shipment
+                  tracking for partners including Lenovo, Apple, and Cisco; supported EMEA vendor onboarding.</li>
+                <li>Delivered reporting, UAT, and localization fixes, and consolidated SQL queries for Open Order,
                   Last Day Shipment, and All Order reports.</li>
-                <li>Supported EMEA vendor onboarding and production fixes for the engine layer.</li>
-                <li>Improved JUnit test coverage to 80% across selected Order Status & Tracking repositories.</li>
-                <li>Supported VCAF onboarding for Lenovo across EMEA countries.</li>
-              </ul>
-              <h4 style="margin-top:20px">X4V · Xvantage for Vendors – Orders Module</h4>
-              <ul>
-                <li>Resolved order/data mismatches, improved API and list-page performance, and delivered tracking,
-                  pre-shipment, and ASN enhancements.</li>
-                <li>Updated Elasticsearch/Kibana templates and indexes, helping correct widespread SO-module
-                  order-status inconsistencies through migration to appropriate indexes.</li>
-                <li>Worked with GCP Pub/Sub, Cloud Scheduler jobs, Datadog monitoring, and on-premises-to-GCP migration
-                  activities.</li>
-                <li>Enhanced Excel downloads for multiple countries and supported the Apigee-to-Akamai URL transition.
-                </li>
+                <li>Improved API and list-page performance across order tracking, pre-shipment, and ASN workflows;
+                  resolved order-data discrepancies and Sales Order status inconsistencies.</li>
+                <li>Updated Elasticsearch mappings/templates and Kibana indexes, including index-migration activities,
+                  to address search and order-status data issues.</li>
+                <li>Supported event-driven and scheduled integrations using GCP Pub/Sub and Cloud Scheduler, with
+                  Datadog monitoring and on-premises-to-GCP migration activities.</li>
+                <li>Enhanced country-specific Excel exports and supported the Apigee-to-Akamai endpoint transition.</li>
+                <li>Raised JUnit test coverage to 80% across selected Order Status & Tracking repositories and
+                  supported Lenovo VCAF onboarding across EMEA.</li>
               </ul>
             </div>
           </article>
@@ -1373,11 +1585,13 @@
             <div class="job-content">
               <h4>Python ETL & Report Harmonization</h4>
               <ul>
-                <li>Contributed to a report harmonization tool that converted semi-structured text reports into
-                  structured Excel (.xlsx) files.</li>
-                <li>Developed Python scripts to process business reports for India and China regions and generate
-                  configuration files.</li>
-                <li>Supported automated workflows using Windows Task Scheduler to run Python jobs efficiently.</li>
+                <li>Built Python ETL scripts to parse semi-structured business reports and transform them into
+                  standardized Excel (.xlsx) outputs.</li>
+                <li>Processed regional reports for India and China and generated configuration files to support report
+                  harmonization.</li>
+                <li>Scheduled and supported recurring data-processing jobs with Windows Task Scheduler, improving
+                  workflow automation. The report-harmonization solution helped avoid more than $50,000 in
+                  third-party licensing costs.</li>
               </ul>
             </div>
           </article>
@@ -1396,6 +1610,39 @@
             integration with databases or AI APIs.</p>
         </div>
         <div class="project-grid">
+          <article class="panel project reveal">
+            <div class="project-gallery" data-gallery aria-label="Expense Tracker project screenshots">
+              <div class="gallery-track">
+                <div class="gallery-slide">
+                  <img src="assets/projects/pulseops_1.png" alt="Expense Tracker screenshot 1">
+                </div>
+                <div class="gallery-slide">
+                  <img src="assets/projects/pulseops_2.png" alt="Expense Tracker screenshot 2">
+                </div>
+                <div class="gallery-slide">
+                  <img src="assets/projects/pulseops_3.png" alt="Expense Tracker screenshot 3">
+                </div>
+              </div>
+              <div class="gallery-controls"><button class="gallery-btn prev" type="button"
+                  aria-label="Previous screenshot">‹</button>
+                <div class="gallery-dots" aria-label="Choose screenshot"></div><button class="gallery-btn next"
+                  type="button" aria-label="Next screenshot">›</button>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3>MCP Triage Agent</h3>
+              <p>An agent-based project using the Model Context Protocol (MCP) to support structured triage of incoming
+                issues and streamline the review workflow.</p>
+              <div class="chips"><span class="chip">MCP</span><span class="chip">Spring AI</span><span
+                  class="chip">Gemini API</span><span class="chip">Java 21/SpringBoot</span><span class="chip">Issue
+                  Triage</span></div>
+              <div class="project-actions"><a class="small-link project-repo"
+                  href="https://github.com/rohantraining/pulseops-mcp-incident-triage.git" target="_blank"
+                  rel="noopener">GitHub / Code
+                  ↗</a></div>
+            </div>
+          </article>
+
           <article class="panel project reveal">
             <div class="project-gallery" data-gallery aria-label="Expense Tracker project screenshots">
               <div class="gallery-track">
@@ -1426,7 +1673,9 @@
             </div>
             <div class="project-body">
               <h3>StockLock — Concurrent Inventory Reservation System</h3>
-              <p>Developed a full-stack inventory management application using React, Java, Spring Boot, and PostgreSQL, implementing stock reservations, transaction-safe APIs, and concurrency handling to prevent overselling.</p>
+              <p>Developed a full-stack inventory management application using React, Java, Spring Boot, and PostgreSQL,
+                implementing stock reservations, transaction-safe APIs, and concurrency handling to prevent overselling.
+              </p>
               <div class="chips"><span class="chip">Java</span><span class="chip">SpringBoot</span><span
                   class="chip">ReactJs</span><span class="chip">PostgreSQL</span></div>
               <div class="project-actions"><a class="small-link project-repo"
@@ -1639,6 +1888,25 @@
             </a>
           </article>
           <article class="panel cert-card reveal">
+            <div class="cert-icon elastic-icon" aria-label="Elastic certification icon" role="img">
+              <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path d="M11 9.5 24 3l13 6.5v9L24 25l-13-6.5z" fill="none" stroke="currentColor" stroke-width="3.2"
+                  stroke-linejoin="round" />
+                <path d="M11 20.5 24 27l13-6.5v9L24 36l-13-6.5z" fill="none" stroke="currentColor" stroke-width="3.2"
+                  stroke-linejoin="round" />
+                <path d="M11 31.5 24 38l13-6.5" fill="none" stroke="currentColor" stroke-width="3.2"
+                  stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Elastic</h3>
+            <p>Elastic GenAI Associate Accreditation Exam</p>
+            <a class="small-link"
+              href="https://drive.google.com/file/d/1Wz7h4cQdU5K5rU-kbCquJ8B5NvGoyzG1/view?usp=drive_link"
+              target="_blank" rel="noopener noreferrer">
+              View credential ↗
+            </a>
+          </article>
+          <article class="panel cert-card reveal">
             <div class="cert-icon">☁</div>
             <h3>AWS Academy</h3>
 
@@ -1830,6 +2098,91 @@
       window.setTimeout(() => document.getElementById('toast').classList.remove('show'), 2600);
     }));
 
+
+
+    // =========================================
+    // PREMIUM PORTFOLIO INTERACTIONS
+    // =========================================
+
+    // 1. Scroll progress indicator
+    const progressBar = document.getElementById('scrollProgressBar');
+    const topbar = document.querySelector('.topbar');
+
+    function updateScrollProgress() {
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+      const scrollTop =
+        window.scrollY || document.documentElement.scrollTop;
+
+      const progress = scrollableHeight > 0
+        ? (scrollTop / scrollableHeight) * 100
+        : 0;
+
+      progressBar.style.width = `${Math.min(progress, 100)}%`;
+
+      // Add a subtle shadow to the navbar after scrolling
+      topbar.classList.toggle('scrolled', scrollTop > 20);
+    }
+
+    window.addEventListener('scroll', updateScrollProgress, {
+      passive: true
+    });
+
+    updateScrollProgress();
+
+
+    // 2. Highlight the currently visible navigation section
+    const navigationLinks = Array.from(
+      document.querySelectorAll('.navlinks a[href^="#"]')
+    );
+
+    const navigationSections = navigationLinks
+      .map(link => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    function setActiveNavigation(sectionId) {
+      navigationLinks.forEach(link => {
+        const isActive = link.getAttribute('href') === `#${sectionId}`;
+
+        link.classList.toggle('active', isActive);
+
+        if (isActive) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      const sectionObserver = new IntersectionObserver(entries => {
+        const visibleSections = entries
+          .filter(entry => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+
+        if (visibleSections.length) {
+          setActiveNavigation(visibleSections[0].target.id);
+        }
+      }, {
+        rootMargin: '-20% 0px -60% 0px',
+        threshold: [0, 0.15, 0.3, 0.5]
+      });
+
+      navigationSections.forEach(section => {
+        sectionObserver.observe(section);
+      });
+    }
+
+    // Set the initial navigation state
+    const initialSection = navigationSections.find(section => {
+      const rect = section.getBoundingClientRect();
+      return rect.top <= 120 && rect.bottom > 120;
+    });
+
+    if (initialSection) {
+      setActiveNavigation(initialSection.id);
+    }
 
     document.getElementById('year').textContent = new Date().getFullYear();
   </script>
